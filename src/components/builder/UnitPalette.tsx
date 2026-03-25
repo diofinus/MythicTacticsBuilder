@@ -2,31 +2,17 @@ import { useState } from 'react';
 import type { Unit, Faction } from '@/types';
 import { DraggableUnit } from './DraggableUnit';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Search } from 'lucide-react';
 
-const FACTIONS: Faction[] = [
-  'Kami',
-  'Babylon',
-  'Olympus',
-  'Shenzou',
-  'Yggdrasil',
-  'Niles',
-  'Neutral',
-];
 const STARS = [1, 2, 3, 4, 5, 6];
 
 interface UnitPaletteProps {
   units: Unit[];
+  factions: Faction[];
 }
 
-export function UnitPalette({ units }: UnitPaletteProps) {
+export function UnitPalette({ units, factions }: UnitPaletteProps) {
   const [search, setSearch] = useState('');
   const [factionFilter, setFactionFilter] = useState<Faction | 'all'>('all');
   const [starsFilter, setStarsFilter] = useState<number | 'all'>('all');
@@ -53,11 +39,11 @@ export function UnitPalette({ units }: UnitPaletteProps) {
       <div className="flex gap-1.5">
         <Select value={factionFilter} onValueChange={(v) => setFactionFilter(v as Faction | 'all')}>
           <SelectTrigger className="h-7 flex-1 text-xs">
-            <SelectValue placeholder="Faction" />
+            <span>{factionFilter === 'all' ? 'All' : factionFilter}</span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All</SelectItem>
-            {FACTIONS.map((f) => (
+            {factions.map((f) => (
               <SelectItem key={f} value={f}>
                 {f}
               </SelectItem>
@@ -69,7 +55,7 @@ export function UnitPalette({ units }: UnitPaletteProps) {
           onValueChange={(v) => setStarsFilter(v === 'all' ? 'all' : Number(v))}
         >
           <SelectTrigger className="h-7 flex-1 text-xs">
-            <SelectValue placeholder="Stars" />
+            <span>{starsFilter === 'all' ? 'All' : '★'.repeat(starsFilter as number)}</span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All</SelectItem>

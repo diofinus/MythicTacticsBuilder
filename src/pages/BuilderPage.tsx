@@ -11,29 +11,24 @@ import { useUnitStore } from '@/stores/useUnitStore';
 import { useBuilderStore } from '@/stores/useBuilderStore';
 import { useSimulationStore } from '@/stores/useSimulationStore';
 import { useBuildShareStore } from '@/stores/useBuildShareStore';
-import { getActiveBonuses } from '@/lib/synergy';
 import { BuilderGrid } from '@/components/builder/BuilderGrid';
 import { UnitPalette } from '@/components/builder/UnitPalette';
 import { GodSelector } from '@/components/builder/GodSelector';
-import { SynergyPanel } from '@/components/builder/SynergyPanel';
 import { SimulationPanel } from '@/components/builder/SimulationPanel';
 import { BuilderToolbar } from '@/components/builder/BuilderToolbar';
-import { Separator } from '@/components/ui/separator';
 import type { Unit } from '@/types';
 
 export function BuilderPage() {
-  const { units, gods, synergies, fetchAll } = useUnitStore();
+  const { units, gods, factions, fetchAll } = useUnitStore();
   const {
     slots,
     selectedGod,
-    activeSynergies,
     buildName,
     placeUnit,
     removeUnit,
     setGod,
     setBuildName,
     clearTeam,
-    recalculateSynergies,
     getTeamComp,
   } = useBuilderStore();
   const { result, isSimulating, simulate } = useSimulationStore();
@@ -42,13 +37,6 @@ export function BuilderPage() {
   useEffect(() => {
     fetchAll();
   }, [fetchAll]);
-
-  // Recalculate synergies whenever slots or god changes
-  useEffect(() => {
-    if (synergies.length > 0) {
-      recalculateSynergies(synergies);
-    }
-  }, [slots, selectedGod, synergies, recalculateSynergies]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -71,9 +59,8 @@ export function BuilderPage() {
   );
 
   const handleSimulate = useCallback(() => {
-    const bonuses = getActiveBonuses(activeSynergies);
-    simulate(slots, bonuses.totalHpBonus, bonuses.totalAttackBonus);
-  }, [slots, activeSynergies, simulate]);
+    simulate(slots, 0, 0);
+  }, [slots, simulate]);
 
   const handleShare = useCallback(() => {
     clearShare();
@@ -104,7 +91,7 @@ export function BuilderPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Unit Palette (left sidebar) */}
           <div className="order-2 lg:order-1 lg:col-span-3">
-            <UnitPalette units={units} />
+            <UnitPalette units={units} factions={factions} />
           </div>
 
           {/* Builder Grid (center) */}
@@ -113,10 +100,8 @@ export function BuilderPage() {
             <BuilderGrid slots={slots} onRemove={removeUnit} />
           </div>
 
-          {/* Right panel: Synergies + Simulation */}
+          {/* Right panel: Simulation */}
           <div className="order-3 space-y-4 lg:col-span-4">
-            <SynergyPanel synergies={activeSynergies} />
-            <Separator />
             <SimulationPanel
               result={result}
               isSimulating={isSimulating}

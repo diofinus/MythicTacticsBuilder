@@ -24,9 +24,6 @@ export function GodCard({ god, onClick }: GodCardProps) {
           <CardTitle className="text-base">{god.name}</CardTitle>
           <Badge className={TYPE_COLORS[god.type]}>{god.type}</Badge>
         </div>
-        <Badge variant="outline" className="w-fit">
-          {god.synergyFaction}
-        </Badge>
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground text-sm">{god.skill}</p>

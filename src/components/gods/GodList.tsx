@@ -1,34 +1,27 @@
 import { useState } from 'react';
-import type { God, GodType } from '@/types';
+import type { God, Faction } from '@/types';
 import { GodCard } from './GodCard';
 import { GodDetail } from './GodDetail';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const GOD_TYPES: GodType[] = ['Offensive', 'Defensive', 'Utility'];
-
 interface GodListProps {
   gods: God[];
+  factions: Faction[];
   loading: boolean;
 }
 
-export function GodList({ gods, loading }: GodListProps) {
+export function GodList({ gods, factions, loading }: GodListProps) {
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState<GodType | 'all'>('all');
+  const [factionFilter, setFactionFilter] = useState<Faction | 'all'>('all');
   const [selectedGod, setSelectedGod] = useState<God | null>(null);
 
   const filtered = gods.filter((god) => {
     const matchesSearch = !search || god.name.toLowerCase().includes(search.toLowerCase());
-    const matchesType = typeFilter === 'all' || god.type === typeFilter;
-    return matchesSearch && matchesType;
+    const matchesFaction = factionFilter === 'all' || god.synergyFaction === factionFilter;
+    return matchesSearch && matchesFaction;
   });
 
   if (loading) {
@@ -59,15 +52,18 @@ export function GodList({ gods, loading }: GodListProps) {
             className="pl-9"
           />
         </div>
-        <Select value={typeFilter} onValueChange={(val) => setTypeFilter(val as GodType | 'all')}>
+        <Select
+          value={factionFilter}
+          onValueChange={(val) => setFactionFilter(val as Faction | 'all')}
+        >
           <SelectTrigger className="w-full sm:w-40">
-            <SelectValue placeholder="Type" />
+            <span>{factionFilter === 'all' ? 'All Factions' : factionFilter}</span>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
-            {GOD_TYPES.map((t) => (
-              <SelectItem key={t} value={t}>
-                {t}
+            <SelectItem value="all">All Factions</SelectItem>
+            {factions.map((f) => (
+              <SelectItem key={f} value={f}>
+                {f}
               </SelectItem>
             ))}
           </SelectContent>

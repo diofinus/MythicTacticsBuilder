@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import type { Unit, God, Synergy, Faction } from '@/types';
-import { fetchUnits, fetchGods, fetchSynergies } from '@/lib/api';
+import { fetchUnits, fetchGods, fetchSynergies, fetchFactions } from '@/lib/api';
 
 interface UnitStoreState {
   units: Unit[];
   gods: God[];
   synergies: Synergy[];
+  factions: Faction[];
   loading: boolean;
   error: string | null;
 
@@ -26,6 +27,7 @@ export const useUnitStore = create<UnitStoreState>((set, get) => ({
   units: [],
   gods: [],
   synergies: [],
+  factions: [],
   loading: false,
   error: null,
 
@@ -36,12 +38,13 @@ export const useUnitStore = create<UnitStoreState>((set, get) => ({
   fetchAll: async () => {
     set({ loading: true, error: null });
     try {
-      const [units, gods, synergies] = await Promise.all([
+      const [units, gods, synergies, factions] = await Promise.all([
         fetchUnits(),
         fetchGods(),
         fetchSynergies(),
+        fetchFactions(),
       ]);
-      set({ units, gods, synergies, loading: false });
+      set({ units, gods, synergies, factions, loading: false });
     } catch (err) {
       set({ error: (err as Error).message, loading: false });
     }

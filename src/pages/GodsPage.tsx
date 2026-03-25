@@ -3,7 +3,7 @@ import { useUnitStore } from '@/stores/useUnitStore';
 import { GodList } from '@/components/gods/GodList';
 
 export function GodsPage() {
-  const { gods, loading, fetchAll } = useUnitStore();
+  const { gods, factions, loading, fetchAll } = useUnitStore();
 
   useEffect(() => {
     fetchAll();
@@ -17,7 +17,7 @@ export function GodsPage() {
           Explore gods, their skills, and synergy faction alignments.
         </p>
       </div>
-      <GodList gods={gods} loading={loading} />
+      <GodList gods={gods} factions={factions} loading={loading} />
     </div>
   );
 }

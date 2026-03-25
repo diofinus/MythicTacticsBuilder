@@ -38,20 +38,4 @@ INSERT INTO gods (id, name, type, skill, synergy_faction) VALUES
 ('odin_god', 'Odin (God)', 'Utility', 'Yggdrasil units gain +15% attack and heal 50 HP per round', 'Yggdrasil'),
 ('osiris', 'Osiris', 'Defensive', 'Niles units revive once with 25% HP upon first death', 'Niles'),
 ('prometheus', 'Prometheus', 'Utility', 'All units gain +10% attack regardless of faction', 'Neutral')
-ON CONFLICT (id) DO NOTHING;
-
--- Insert Synergies
-INSERT INTO synergies (id, faction, required_count, bonus_description, bonus_stats) VALUES
-('olympus-2', 'Olympus', 2, '+10% attack for all Olympus units', '{"attack": 20, "description": "+10% attack for Olympus units"}'),
-('olympus-4', 'Olympus', 4, '+25% attack and +100 HP for all Olympus units', '{"attack": 50, "hp": 100, "description": "+25% attack and +100 HP for Olympus units"}'),
-('kami-2', 'Kami', 2, '+15% attack for all Kami units', '{"attack": 25, "description": "+15% attack for Kami units"}'),
-('kami-3', 'Kami', 3, '+15% attack and reborn for Kami units', '{"attack": 25, "hp": 150, "description": "+15% attack and reborn for Kami units"}'),
-('babylon-2', 'Babylon', 2, '+20% first strike damage for Babylon units', '{"attack": 30, "description": "+20% first strike damage for Babylon units"}'),
-('babylon-4', 'Babylon', 4, '+40% attack and stun on first hit for Babylon units', '{"attack": 60, "hp": 50, "description": "+40% attack and stun for Babylon units"}'),
-('shenzou-2', 'Shenzou', 2, '+150 HP for all Shenzou units', '{"hp": 150, "description": "+150 HP for Shenzou units"}'),
-('shenzou-3', 'Shenzou', 3, '+150 HP and +10% damage reduction for Shenzou units', '{"hp": 200, "attack": 15, "description": "+150 HP and damage reduction for Shenzou units"}'),
-('yggdrasil-2', 'Yggdrasil', 2, '+10% attack and heal 30 HP/round for Yggdrasil units', '{"attack": 20, "hp": 50, "description": "+10% attack and healing for Yggdrasil units"}'),
-('yggdrasil-4', 'Yggdrasil', 4, '+25% attack and heal 80 HP/round for Yggdrasil units', '{"attack": 50, "hp": 120, "description": "+25% attack and healing for Yggdrasil units"}'),
-('niles-2', 'Niles', 2, '+100 HP and lifesteal for Niles units', '{"hp": 100, "description": "+100 HP and lifesteal for Niles units"}'),
-('niles-4', 'Niles', 4, '+200 HP and reborn for Niles units', '{"hp": 200, "attack": 30, "description": "+200 HP and reborn for Niles units"}')
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO NOTHING;\n\n-- Synergies table kept empty for now (no synergies in current game version)

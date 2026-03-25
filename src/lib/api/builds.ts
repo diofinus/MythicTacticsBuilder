@@ -35,3 +35,21 @@ export async function fetchSharedBuild(id: string): Promise<SharedBuild | null> 
     createdAt: data.created_at,
   };
 }
+
+export async function fetchRecentBuilds(limit = 20): Promise<SharedBuild[]> {
+  const { data, error } = await supabase
+    .from('shared_builds')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    teamData: row.team_data as TeamComp,
+    authorName: row.author_name ?? undefined,
+    description: row.description ?? undefined,
+    createdAt: row.created_at,
+  }));
+}

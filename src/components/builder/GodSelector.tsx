@@ -1,11 +1,5 @@
 import type { God } from '@/types';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Crown } from 'lucide-react';
 
 interface GodSelectorProps {
@@ -33,13 +27,13 @@ export function GodSelector({ gods, selectedGod, onSelect }: GodSelectorProps) {
         }}
       >
         <SelectTrigger className="w-full">
-          <SelectValue placeholder="Select a God" />
+          <span>{selectedGod ? `${selectedGod.name} — ${selectedGod.type}` : 'No God'}</span>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="none">No God</SelectItem>
           {gods.map((god) => (
             <SelectItem key={god.id} value={god.id}>
-              {god.name} — {god.type} ({god.synergyFaction})
+              {god.name} — {god.type}
             </SelectItem>
           ))}
         </SelectContent>

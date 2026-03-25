@@ -26,9 +26,9 @@ const FEATURES = [
   },
   {
     icon: Trophy,
-    title: 'Meta Presets',
-    description: 'Curated meta compositions with tier rankings',
-    link: '/meta',
+    title: 'Community Builds',
+    description: 'Browse and search community team compositions by build ID',
+    link: '/builds',
   },
   {
     icon: Swords,

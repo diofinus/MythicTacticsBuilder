@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { label: 'Units', path: '/units' },
   { label: 'Gods', path: '/gods' },
   { label: 'Builder', path: '/builder' },
-  { label: 'Meta', path: '/meta' },
+  { label: 'Builds', path: '/builds' },
 ];
 
 export function Navbar() {

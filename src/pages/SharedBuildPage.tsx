@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useParams, Link } from 'react-router';
 import { useBuildShareStore } from '@/stores/useBuildShareStore';
 import { BuilderGrid } from '@/components/builder/BuilderGrid';
-import { SynergyPanel } from '@/components/builder/SynergyPanel';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -30,9 +29,9 @@ export function SharedBuildPage() {
     return (
       <div className="space-y-4 py-12 text-center">
         <p className="text-muted-foreground">{error ?? 'Build not found.'}</p>
-        <Link to="/builder" className={cn(buttonVariants({ variant: 'outline' }))}>
+        <Link to="/builds" className={cn(buttonVariants({ variant: 'outline' }))}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Go to Builder
+          Back to Builds
         </Link>
       </div>
     );
@@ -43,7 +42,7 @@ export function SharedBuildPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex items-center gap-3">
-        <Link to="/builder" className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}>
+        <Link to="/builds" className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}>
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -63,12 +62,10 @@ export function SharedBuildPage() {
           <Crown className="text-primary h-4 w-4" />
           <span className="font-medium">{teamData.god.name}</span>
           <Badge variant="outline">{teamData.god.type}</Badge>
-          <Badge variant="outline">{teamData.god.synergyFaction}</Badge>
         </div>
       )}
 
       <BuilderGrid slots={teamData.slots} onRemove={() => {}} />
-      <SynergyPanel synergies={teamData.synergies} />
     </div>
   );
 }

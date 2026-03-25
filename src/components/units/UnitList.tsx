@@ -3,29 +3,15 @@ import type { Unit, Faction } from '@/types';
 import { UnitCard } from './UnitCard';
 import { UnitDetail } from './UnitDetail';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const FACTIONS: Faction[] = [
-  'Kami',
-  'Babylon',
-  'Olympus',
-  'Shenzou',
-  'Yggdrasil',
-  'Niles',
-  'Neutral',
-];
 const STARS = [1, 2, 3, 4, 5, 6];
 
 interface UnitListProps {
   units: Unit[];
+  factions: Faction[];
   loading: boolean;
   searchQuery: string;
   onSearchChange: (query: string) => void;
@@ -37,6 +23,7 @@ interface UnitListProps {
 
 export function UnitList({
   units,
+  factions,
   loading,
   searchQuery,
   onSearchChange,
@@ -82,11 +69,11 @@ export function UnitList({
           onValueChange={(val) => onFactionChange(val as Faction | 'all')}
         >
           <SelectTrigger className="w-full sm:w-40">
-            <SelectValue placeholder="Faction" />
+            <span>{factionFilter === 'all' ? 'All Factions' : factionFilter}</span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Factions</SelectItem>
-            {FACTIONS.map((f) => (
+            {factions.map((f) => (
               <SelectItem key={f} value={f}>
                 {f}
               </SelectItem>
@@ -98,7 +85,9 @@ export function UnitList({
           onValueChange={(val) => onStarsChange(val === 'all' ? 'all' : Number(val))}
         >
           <SelectTrigger className="w-full sm:w-36">
-            <SelectValue placeholder="Stars" />
+            <span>
+              {starsFilter === 'all' ? 'All Stars' : '★'.repeat(starsFilter as number)}
+            </span>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Stars</SelectItem>

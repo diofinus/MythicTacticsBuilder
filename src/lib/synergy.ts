@@ -1,15 +1,5 @@
 import type { TeamSlot, God, Synergy, ActiveSynergy, Faction } from '@/types';
 
-const FACTIONS: Faction[] = [
-  'Kami',
-  'Babylon',
-  'Olympus',
-  'Shenzou',
-  'Yggdrasil',
-  'Niles',
-  'Neutral',
-];
-
 export function calculateSynergies(
   slots: TeamSlot[],
   god: God | null,
@@ -17,7 +7,9 @@ export function calculateSynergies(
 ): ActiveSynergy[] {
   const factionCounts = new Map<Faction, number>();
 
-  for (const faction of FACTIONS) {
+  // Derive factions from synergies data
+  const factions = [...new Set(allSynergies.map((s) => s.faction))];
+  for (const faction of factions) {
     factionCounts.set(faction, 0);
   }
 
@@ -38,7 +30,7 @@ export function calculateSynergies(
   // Build active synergies grouped by faction
   const result: ActiveSynergy[] = [];
 
-  for (const faction of FACTIONS) {
+  for (const faction of factions) {
     const count = factionCounts.get(faction) ?? 0;
     if (count === 0) continue;
 

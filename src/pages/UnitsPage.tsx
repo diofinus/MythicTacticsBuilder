@@ -7,6 +7,7 @@ export function UnitsPage() {
     loading,
     fetchAll,
     filteredUnits,
+    factions,
     searchQuery,
     setSearchQuery,
     factionFilter,
@@ -30,6 +31,7 @@ export function UnitsPage() {
       <UnitList
         units={filteredUnits()}
         loading={loading}
+        factions={factions}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         factionFilter={factionFilter}

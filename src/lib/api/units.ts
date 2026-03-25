@@ -46,6 +46,17 @@ export async function fetchUnits(): Promise<Unit[]> {
   return (data as UnitRow[]).map(mapRow);
 }
 
+export async function fetchFactions(): Promise<Faction[]> {
+  const { data, error } = await supabase
+    .from('units')
+    .select('faction')
+    .order('faction');
+
+  if (error) throw error;
+  const unique = [...new Set((data as { faction: Faction }[]).map((r) => r.faction))];
+  return unique;
+}
+
 export async function fetchUnitById(id: string): Promise<Unit | null> {
   const { data, error } = await supabase.from('units').select('*').eq('id', id).single();
 
