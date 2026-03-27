@@ -1,18 +1,14 @@
 import { supabase } from '../supabase';
-import type { Unit, Faction, UnitClass } from '@/types';
+import type { Unit, Faction, AbilityDescriptions, AbilityTrigger } from '@/types';
 
 interface UnitRow {
   id: string;
   name: string;
-  cost: number;
   faction: Faction;
-  class: UnitClass;
   stars: number;
-  tier: string;
   hp: number;
   attack: number;
-  ability_name: string;
-  ability_description: string;
+  ability_descriptions: AbilityDescriptions;
   ability_trigger: string;
   image_url: string | null;
 }
@@ -21,17 +17,11 @@ function mapRow(row: UnitRow): Unit {
   return {
     id: row.id,
     name: row.name,
-    cost: row.cost,
     faction: row.faction,
-    class: row.class,
     stars: row.stars,
-    tier: row.tier as Unit['tier'],
     stats: { hp: row.hp, attack: row.attack },
-    ability: {
-      name: row.ability_name,
-      description: row.ability_description,
-      trigger: row.ability_trigger as Unit['ability']['trigger'],
-    },
+    abilityDescriptions: row.ability_descriptions,
+    abilityTrigger: row.ability_trigger as AbilityTrigger,
     imageUrl: row.image_url ?? undefined,
   };
 }
@@ -40,7 +30,7 @@ export async function fetchUnits(): Promise<Unit[]> {
   const { data, error } = await supabase
     .from('units')
     .select('*')
-    .order('cost', { ascending: true });
+    .order('name', { ascending: true });
 
   if (error) throw error;
   return (data as UnitRow[]).map(mapRow);

@@ -2,360 +2,360 @@
   {
     "id": "athena",
     "name": "Athena",
-    "cost": 3,
     "faction": "Olympus",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1200,
     "attack": 80,
-    "ability_name": "Aegis Shield",
-    "ability_description": "Grants shield to self and taunts enemies for 2 rounds",
+    "ability_descriptions": {
+      "bronze": "Grants a small shield to self for 1 round",
+      "silver": "Grants shield to self and taunts enemies for 2 rounds",
+      "gold": "Grants shield to self and all frontline allies, taunts enemies for 3 rounds"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "hercules",
     "name": "Hercules",
-    "cost": 4,
     "faction": "Olympus",
-    "class": "Tank",
     "stars": 4,
-    "tier": "gold",
     "hp": 1500,
     "attack": 120,
-    "ability_name": "Twelve Labors",
-    "ability_description": "Gains +50 attack after each slay",
+    "ability_descriptions": {
+      "bronze": "Gains +20 attack after each slay",
+      "silver": "Gains +50 attack after each slay",
+      "gold": "Gains +50 attack and +100 HP after each slay"
+    },
     "ability_trigger": "slay",
     "image_url": null
   },
   {
     "id": "apollo",
     "name": "Apollo",
-    "cost": 3,
     "faction": "Olympus",
-    "class": "DPS",
     "stars": 3,
-    "tier": "silver",
     "hp": 600,
     "attack": 200,
-    "ability_name": "Solar Arrow",
-    "ability_description": "Deals 150% attack damage to the nearest enemy at start of combat",
+    "ability_descriptions": {
+      "bronze": "Deals 100% attack damage to the nearest enemy at start of combat",
+      "silver": "Deals 150% attack damage to the nearest enemy at start of combat",
+      "gold": "Deals 200% attack damage to the two nearest enemies at start of combat"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "artemis",
     "name": "Artemis",
-    "cost": 3,
     "faction": "Olympus",
-    "class": "DPS",
     "stars": 3,
-    "tier": "silver",
     "hp": 550,
     "attack": 220,
-    "ability_name": "Moonlit Hunt",
-    "ability_description": "Attacks the lowest HP enemy instead of nearest",
+    "ability_descriptions": {
+      "bronze": "Attacks the lowest HP enemy instead of nearest",
+      "silver": "Attacks the lowest HP enemy with +20% damage",
+      "gold": "Attacks the lowest HP enemy with +40% damage and pierces shields"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "hera",
     "name": "Hera",
-    "cost": 2,
     "faction": "Olympus",
-    "class": "Support",
     "stars": 2,
-    "tier": "bronze",
     "hp": 700,
     "attack": 60,
-    "ability_name": "Queen's Blessing",
-    "ability_description": "Heals all allies for 100 HP at end of each turn",
+    "ability_descriptions": {
+      "bronze": "Heals all allies for 50 HP at end of each turn",
+      "silver": "Heals all allies for 100 HP at end of each turn",
+      "gold": "Heals all allies for 150 HP and cleanses debuffs at end of each turn"
+    },
     "ability_trigger": "endTurn",
     "image_url": null
   },
   {
     "id": "aphrodite",
     "name": "Aphrodite",
-    "cost": 2,
     "faction": "Olympus",
-    "class": "Support",
     "stars": 2,
-    "tier": "bronze",
     "hp": 650,
     "attack": 50,
-    "ability_name": "Charm",
-    "ability_description": "Reduces nearest enemy attack by 30% on deploy",
+    "ability_descriptions": {
+      "bronze": "Reduces nearest enemy attack by 15% on deploy",
+      "silver": "Reduces nearest enemy attack by 30% on deploy",
+      "gold": "Reduces all enemies' attack by 20% on deploy"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "amaterasu",
     "name": "Amaterasu",
-    "cost": 4,
     "faction": "Kami",
-    "class": "DPS",
     "stars": 4,
-    "tier": "gold",
     "hp": 700,
     "attack": 250,
-    "ability_name": "Divine Light",
-    "ability_description": "Deals AoE damage to all enemies equal to 80% attack",
+    "ability_descriptions": {
+      "bronze": "Deals AoE damage to all enemies equal to 50% attack",
+      "silver": "Deals AoE damage to all enemies equal to 80% attack",
+      "gold": "Deals AoE damage to all enemies equal to 100% attack and burns for 2 rounds"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "susanoo",
     "name": "Susanoo",
-    "cost": 3,
     "faction": "Kami",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1100,
     "attack": 130,
-    "ability_name": "Storm Guard",
-    "ability_description": "Gains 200 HP shield when an ally dies",
+    "ability_descriptions": {
+      "bronze": "Gains 100 HP shield when an ally dies",
+      "silver": "Gains 200 HP shield when an ally dies",
+      "gold": "Gains 300 HP shield and +20 attack when an ally dies"
+    },
     "ability_trigger": "demise",
     "image_url": null
   },
   {
     "id": "tsukuyomi",
     "name": "Tsukuyomi",
-    "cost": 2,
     "faction": "Kami",
-    "class": "Support",
     "stars": 2,
-    "tier": "bronze",
     "hp": 600,
     "attack": 70,
-    "ability_name": "Moon Veil",
-    "ability_description": "Grants stealth to backline allies for 1 round on deploy",
+    "ability_descriptions": {
+      "bronze": "Grants stealth to one backline ally for 1 round on deploy",
+      "silver": "Grants stealth to all backline allies for 1 round on deploy",
+      "gold": "Grants stealth to all backline allies for 2 rounds on deploy"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "gilgamesh",
     "name": "Gilgamesh",
-    "cost": 5,
     "faction": "Babylon",
-    "class": "DPS",
     "stars": 5,
-    "tier": "gold",
     "hp": 900,
     "attack": 300,
-    "ability_name": "Gate of Babylon",
-    "ability_description": "Attacks all enemies for 60% attack at start of combat",
+    "ability_descriptions": {
+      "bronze": "Attacks all enemies for 40% attack at start of combat",
+      "silver": "Attacks all enemies for 60% attack at start of combat",
+      "gold": "Attacks all enemies for 80% attack at start of combat and reduces their defense"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "enkidu",
     "name": "Enkidu",
-    "cost": 3,
     "faction": "Babylon",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1300,
     "attack": 90,
-    "ability_name": "Chains of Heaven",
-    "ability_description": "Stuns nearest enemy for 1 round on deploy",
+    "ability_descriptions": {
+      "bronze": "Stuns nearest enemy for 1 round on deploy",
+      "silver": "Stuns nearest two enemies for 1 round on deploy",
+      "gold": "Stuns all enemies for 1 round on deploy"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "ishtar",
     "name": "Ishtar",
-    "cost": 3,
     "faction": "Babylon",
-    "class": "DPS",
     "stars": 3,
-    "tier": "silver",
     "hp": 500,
     "attack": 240,
-    "ability_name": "Venus Strike",
-    "ability_description": "Deals double damage to stunned targets",
+    "ability_descriptions": {
+      "bronze": "Deals 50% bonus damage to stunned targets",
+      "silver": "Deals double damage to stunned targets",
+      "gold": "Deals triple damage to stunned targets"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "sun_wukong",
     "name": "Sun Wukong",
-    "cost": 4,
     "faction": "Shenzou",
-    "class": "DPS",
     "stars": 4,
-    "tier": "gold",
     "hp": 800,
     "attack": 260,
-    "ability_name": "72 Transformations",
-    "ability_description": "Creates a clone with 50% stats on deploy",
+    "ability_descriptions": {
+      "bronze": "Creates a clone with 30% stats on deploy",
+      "silver": "Creates a clone with 50% stats on deploy",
+      "gold": "Creates two clones with 50% stats on deploy"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "nezha",
     "name": "Nezha",
-    "cost": 3,
     "faction": "Shenzou",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1050,
     "attack": 140,
-    "ability_name": "Flaming Wheels",
-    "ability_description": "Deals 50 damage to adjacent enemies each round",
+    "ability_descriptions": {
+      "bronze": "Deals 30 damage to adjacent enemies each round",
+      "silver": "Deals 50 damage to adjacent enemies each round",
+      "gold": "Deals 80 damage to all enemies each round"
+    },
     "ability_trigger": "endTurn",
     "image_url": null
   },
   {
     "id": "guanyin",
     "name": "Guanyin",
-    "cost": 2,
     "faction": "Shenzou",
-    "class": "Support",
     "stars": 2,
-    "tier": "bronze",
     "hp": 750,
     "attack": 40,
-    "ability_name": "Mercy",
-    "ability_description": "Revives the first ally to die with 30% HP",
+    "ability_descriptions": {
+      "bronze": "Revives the first ally to die with 15% HP",
+      "silver": "Revives the first ally to die with 30% HP",
+      "gold": "Revives the first two allies to die with 30% HP"
+    },
     "ability_trigger": "demise",
     "image_url": null
   },
   {
     "id": "thor",
     "name": "Thor",
-    "cost": 4,
     "faction": "Yggdrasil",
-    "class": "DPS",
     "stars": 4,
-    "tier": "gold",
     "hp": 850,
     "attack": 230,
-    "ability_name": "Mjolnir Strike",
-    "ability_description": "Deals 200% attack to single target, 50% to adjacent",
+    "ability_descriptions": {
+      "bronze": "Deals 150% attack to single target",
+      "silver": "Deals 200% attack to single target, 50% to adjacent",
+      "gold": "Deals 250% attack to single target, 100% to adjacent"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "odin",
     "name": "Odin",
-    "cost": 5,
     "faction": "Yggdrasil",
-    "class": "Support",
     "stars": 5,
-    "tier": "gold",
     "hp": 1000,
     "attack": 100,
-    "ability_name": "Allfather's Wisdom",
-    "ability_description": "Buffs all allies attack by 20% at start of combat",
+    "ability_descriptions": {
+      "bronze": "Buffs all allies attack by 10% at start of combat",
+      "silver": "Buffs all allies attack by 20% at start of combat",
+      "gold": "Buffs all allies attack by 30% and HP by 10% at start of combat"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "freya",
     "name": "Freya",
-    "cost": 3,
     "faction": "Yggdrasil",
-    "class": "DPS",
     "stars": 3,
-    "tier": "silver",
     "hp": 580,
     "attack": 210,
-    "ability_name": "Valkyrie Rush",
-    "ability_description": "Gains +30 attack for each dead unit on the board",
+    "ability_descriptions": {
+      "bronze": "Gains +15 attack for each dead unit on the board",
+      "silver": "Gains +30 attack for each dead unit on the board",
+      "gold": "Gains +50 attack for each dead unit on the board"
+    },
     "ability_trigger": "slay",
     "image_url": null
   },
   {
     "id": "anubis",
     "name": "Anubis",
-    "cost": 3,
     "faction": "Niles",
-    "class": "DPS",
     "stars": 3,
-    "tier": "silver",
     "hp": 650,
     "attack": 190,
-    "ability_name": "Death's Judgment",
-    "ability_description": "Instantly kills enemy below 15% HP",
+    "ability_descriptions": {
+      "bronze": "Instantly kills enemy below 10% HP",
+      "silver": "Instantly kills enemy below 15% HP",
+      "gold": "Instantly kills enemy below 20% HP"
+    },
     "ability_trigger": "slay",
     "image_url": null
   },
   {
     "id": "ra",
     "name": "Ra",
-    "cost": 4,
     "faction": "Niles",
-    "class": "Support",
     "stars": 4,
-    "tier": "gold",
     "hp": 900,
     "attack": 80,
-    "ability_name": "Solar Rebirth",
-    "ability_description": "Revives self once with 50% HP upon death",
+    "ability_descriptions": {
+      "bronze": "Revives self once with 25% HP upon death",
+      "silver": "Revives self once with 50% HP upon death",
+      "gold": "Revives self once with 75% HP upon death and heals nearby allies"
+    },
     "ability_trigger": "reborn",
     "image_url": null
   },
   {
     "id": "bastet",
     "name": "Bastet",
-    "cost": 2,
     "faction": "Niles",
-    "class": "DPS",
     "stars": 2,
-    "tier": "bronze",
     "hp": 450,
     "attack": 170,
-    "ability_name": "Feline Agility",
-    "ability_description": "Attacks twice per round but at 60% damage",
+    "ability_descriptions": {
+      "bronze": "Attacks twice per round but at 50% damage",
+      "silver": "Attacks twice per round at 60% damage",
+      "gold": "Attacks three times per round at 50% damage"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   },
   {
     "id": "sphinx",
     "name": "Sphinx",
-    "cost": 3,
     "faction": "Niles",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1250,
     "attack": 70,
-    "ability_name": "Riddle",
-    "ability_description": "Silences nearest enemy for 2 rounds on deploy",
+    "ability_descriptions": {
+      "bronze": "Silences nearest enemy for 1 round on deploy",
+      "silver": "Silences nearest enemy for 2 rounds on deploy",
+      "gold": "Silences nearest two enemies for 2 rounds on deploy"
+    },
     "ability_trigger": "deploy",
     "image_url": null
   },
   {
     "id": "fenrir",
     "name": "Fenrir",
-    "cost": 3,
     "faction": "Yggdrasil",
-    "class": "Tank",
     "stars": 3,
-    "tier": "silver",
     "hp": 1150,
     "attack": 110,
-    "ability_name": "Devourer",
-    "ability_description": "Heals for 50% of damage dealt",
+    "ability_descriptions": {
+      "bronze": "Heals for 25% of damage dealt",
+      "silver": "Heals for 50% of damage dealt",
+      "gold": "Heals for 75% of damage dealt"
+    },
     "ability_trigger": "slay",
     "image_url": null
   },
   {
     "id": "marduk",
     "name": "Marduk",
-    "cost": 2,
     "faction": "Babylon",
-    "class": "Support",
     "stars": 2,
-    "tier": "bronze",
     "hp": 800,
     "attack": 55,
-    "ability_name": "Order of Creation",
-    "ability_description": "Grants +100 HP to all allies at start of combat",
+    "ability_descriptions": {
+      "bronze": "Grants +50 HP to all allies at start of combat",
+      "silver": "Grants +100 HP to all allies at start of combat",
+      "gold": "Grants +150 HP and +10 attack to all allies at start of combat"
+    },
     "ability_trigger": "startOfCombat",
     "image_url": null
   }

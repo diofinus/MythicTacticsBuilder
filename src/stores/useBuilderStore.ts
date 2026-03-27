@@ -1,8 +1,10 @@
 import { create } from 'zustand';
-import type { TeamSlot, God, Unit, ActiveSynergy, TeamComp } from '@/types';
+import type { TeamSlot, God, Unit, ActiveSynergy, TeamComp, UnitTier } from '@/types';
 import { createEmptySlots } from '@/types';
 import { calculateSynergies } from '@/lib/synergy';
 import type { Synergy } from '@/types';
+
+const TIER_ORDER: UnitTier[] = ['bronze', 'silver', 'gold'];
 
 interface BuilderStoreState {
   slots: TeamSlot[];
@@ -14,6 +16,7 @@ interface BuilderStoreState {
   placeUnit: (row: number, col: number, unit: Unit) => void;
   removeUnit: (row: number, col: number) => void;
   moveUnit: (fromRow: number, fromCol: number, toRow: number, toCol: number) => void;
+  cycleTier: (row: number, col: number, direction: 'up' | 'down') => void;
   setGod: (god: God | null) => void;
   setBuildName: (name: string) => void;
   clearTeam: () => void;
@@ -30,13 +33,17 @@ export const useBuilderStore = create<BuilderStoreState>((set, get) => ({
 
   placeUnit: (row, col, unit) => {
     set((state) => ({
-      slots: state.slots.map((s) => (s.row === row && s.col === col ? { ...s, unit } : s)),
+      slots: state.slots.map((s) =>
+        s.row === row && s.col === col ? { ...s, unit, tier: 'bronze' as UnitTier } : s
+      ),
     }));
   },
 
   removeUnit: (row, col) => {
     set((state) => ({
-      slots: state.slots.map((s) => (s.row === row && s.col === col ? { ...s, unit: null } : s)),
+      slots: state.slots.map((s) =>
+        s.row === row && s.col === col ? { ...s, unit: null, tier: 'bronze' as UnitTier } : s
+      ),
     }));
   },
 
@@ -48,11 +55,27 @@ export const useBuilderStore = create<BuilderStoreState>((set, get) => ({
 
     set({
       slots: slots.map((s) => {
-        if (s.row === fromRow && s.col === fromCol) return { ...s, unit: toSlot.unit };
-        if (s.row === toRow && s.col === toCol) return { ...s, unit: fromSlot.unit };
+        if (s.row === fromRow && s.col === fromCol)
+          return { ...s, unit: toSlot.unit, tier: toSlot.tier };
+        if (s.row === toRow && s.col === toCol)
+          return { ...s, unit: fromSlot.unit, tier: fromSlot.tier };
         return s;
       }),
     });
+  },
+
+  cycleTier: (row, col, direction) => {
+    set((state) => ({
+      slots: state.slots.map((s) => {
+        if (s.row !== row || s.col !== col || !s.unit) return s;
+        const idx = TIER_ORDER.indexOf(s.tier);
+        const next =
+          direction === 'up'
+            ? (idx + 1) % TIER_ORDER.length
+            : (idx - 1 + TIER_ORDER.length) % TIER_ORDER.length;
+        return { ...s, tier: TIER_ORDER[next] };
+      }),
+    }));
   },
 
   setGod: (god) => set({ selectedGod: god }),

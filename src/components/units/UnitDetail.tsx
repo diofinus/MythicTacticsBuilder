@@ -10,6 +10,14 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Heart, Swords, Star } from 'lucide-react';
 
+const TIER_LABELS = ['bronze', 'silver', 'gold'] as const;
+
+const TIER_COLORS: Record<string, string> = {
+  bronze: 'text-amber-700 dark:text-amber-400',
+  silver: 'text-gray-400 dark:text-gray-300',
+  gold: 'text-yellow-500 dark:text-yellow-400',
+};
+
 interface UnitDetailProps {
   unit: Unit | null;
   open: boolean;
@@ -23,14 +31,10 @@ export function UnitDetail({ unit, open, onOpenChange }: UnitDetailProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-xl">
-            {unit.name}
-            <Badge variant="secondary">{unit.cost}g</Badge>
-          </DialogTitle>
+          <DialogTitle className="text-xl">{unit.name}</DialogTitle>
           <DialogDescription className="flex flex-wrap gap-1.5">
             <Badge>{unit.faction}</Badge>
-            <Badge variant="outline">{unit.class}</Badge>
-            <Badge variant="outline">{unit.tier}</Badge>
+            <Badge variant="outline">{unit.abilityTrigger}</Badge>
           </DialogDescription>
         </DialogHeader>
 
@@ -65,15 +69,20 @@ export function UnitDetail({ unit, open, onOpenChange }: UnitDetailProps) {
 
           <Separator />
 
-          {/* Ability */}
+          {/* Ability Tiers */}
           <div className="space-y-1.5">
             <h4 className="text-sm font-semibold">Ability</h4>
-            <div className="bg-muted rounded-lg p-3">
-              <p className="text-sm font-medium">{unit.ability.name}</p>
-              <Badge variant="outline" className="mt-1 mb-2 text-[10px]">
-                {unit.ability.trigger}
-              </Badge>
-              <p className="text-muted-foreground text-sm">{unit.ability.description}</p>
+            <div className="space-y-2">
+              {TIER_LABELS.map((tier) => (
+                <div key={tier} className="bg-muted rounded-lg p-3">
+                  <span className={`text-xs font-semibold capitalize ${TIER_COLORS[tier]}`}>
+                    {tier}
+                  </span>
+                  <p className="text-muted-foreground mt-1 text-sm">
+                    {unit.abilityDescriptions[tier]}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

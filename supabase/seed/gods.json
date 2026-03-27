@@ -2,7 +2,6 @@
   {
     "id": "zeus",
     "name": "Zeus",
-    "type": "Offensive",
     "skill": "Increases all Olympus units' attack by 25%",
     "synergy_faction": "Olympus",
     "image_url": null
@@ -10,7 +9,6 @@
   {
     "id": "izanagi",
     "name": "Izanagi",
-    "type": "Utility",
     "skill": "Kami units gain reborn: revive once with 20% HP",
     "synergy_faction": "Kami",
     "image_url": null
@@ -18,7 +16,6 @@
   {
     "id": "tiamat",
     "name": "Tiamat",
-    "type": "Offensive",
     "skill": "Babylon units deal 30% bonus damage on first attack",
     "synergy_faction": "Babylon",
     "image_url": null
@@ -26,7 +23,6 @@
   {
     "id": "jade_emperor",
     "name": "Jade Emperor",
-    "type": "Defensive",
     "skill": "Shenzou units gain +200 HP and 10% damage reduction",
     "synergy_faction": "Shenzou",
     "image_url": null
@@ -34,7 +30,6 @@
   {
     "id": "odin_god",
     "name": "Odin (God)",
-    "type": "Utility",
     "skill": "Yggdrasil units gain +15% attack and heal 50 HP per round",
     "synergy_faction": "Yggdrasil",
     "image_url": null
@@ -42,7 +37,6 @@
   {
     "id": "osiris",
     "name": "Osiris",
-    "type": "Defensive",
     "skill": "Niles units revive once with 25% HP upon first death",
     "synergy_faction": "Niles",
     "image_url": null
@@ -50,7 +44,6 @@
   {
     "id": "prometheus",
     "name": "Prometheus",
-    "type": "Utility",
     "skill": "All units gain +10% attack regardless of faction",
     "synergy_faction": "Neutral",
     "image_url": null

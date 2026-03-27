@@ -1,10 +1,9 @@
 import { supabase } from '../supabase';
-import type { God, Faction, GodType } from '@/types';
+import type { God, Faction } from '@/types';
 
 interface GodRow {
   id: string;
   name: string;
-  type: GodType;
   skill: string;
   synergy_faction: Faction;
   image_url: string | null;
@@ -14,7 +13,6 @@ function mapRow(row: GodRow): God {
   return {
     id: row.id,
     name: row.name,
-    type: row.type,
     skill: row.skill,
     synergyFaction: row.synergy_faction,
     imageUrl: row.image_url ?? undefined,

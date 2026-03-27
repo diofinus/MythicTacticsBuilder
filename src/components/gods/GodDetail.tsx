@@ -24,7 +24,7 @@ export function GodDetail({ god, open, onOpenChange }: GodDetailProps) {
         <DialogHeader>
           <DialogTitle className="text-xl">{god.name}</DialogTitle>
           <DialogDescription className="flex flex-wrap gap-1.5">
-            <Badge>{god.type}</Badge>
+            <Badge variant="outline">{god.synergyFaction}</Badge>
           </DialogDescription>
         </DialogHeader>
 

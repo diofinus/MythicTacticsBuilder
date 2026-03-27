@@ -7,8 +7,6 @@ export type Faction =
   | 'Niles'
   | 'Neutral';
 
-export type UnitClass = 'Tank' | 'DPS' | 'Support';
-
 export type UnitTier = 'bronze' | 'silver' | 'gold';
 
 export type AbilityTrigger =
@@ -21,10 +19,10 @@ export type AbilityTrigger =
   | 'startOfCombat'
   | 'demise';
 
-export interface Ability {
-  name: string;
-  description: string;
-  trigger: AbilityTrigger;
+export interface AbilityDescriptions {
+  bronze: string;
+  silver: string;
+  gold: string;
 }
 
 export interface UnitStats {
@@ -35,12 +33,10 @@ export interface UnitStats {
 export interface Unit {
   id: string;
   name: string;
-  cost: number;
   faction: Faction;
-  class: UnitClass;
   stars: number;
-  tier: UnitTier;
   stats: UnitStats;
-  ability: Ability;
+  abilityDescriptions: AbilityDescriptions;
+  abilityTrigger: AbilityTrigger;
   imageUrl?: string;
 }

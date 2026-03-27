@@ -9,7 +9,7 @@ import {
 } from '@dnd-kit/core';
 import { useUnitStore } from '@/stores/useUnitStore';
 import { useBuilderStore } from '@/stores/useBuilderStore';
-import { useSimulationStore } from '@/stores/useSimulationStore';
+
 import { useBuildShareStore } from '@/stores/useBuildShareStore';
 import { BuilderGrid } from '@/components/builder/BuilderGrid';
 import { UnitPalette } from '@/components/builder/UnitPalette';
@@ -26,12 +26,12 @@ export function BuilderPage() {
     buildName,
     placeUnit,
     removeUnit,
+    cycleTier,
     setGod,
     setBuildName,
     clearTeam,
     getTeamComp,
   } = useBuilderStore();
-  const { result, isSimulating, simulate } = useSimulationStore();
   const { shareUrl, isSharing, shareBuild, clearShare } = useBuildShareStore();
 
   useEffect(() => {
@@ -58,16 +58,10 @@ export function BuilderPage() {
     [placeUnit],
   );
 
-  const handleSimulate = useCallback(() => {
-    simulate(slots, 0, 0);
-  }, [slots, simulate]);
-
   const handleShare = useCallback(() => {
     clearShare();
     shareBuild(getTeamComp());
   }, [shareBuild, getTeamComp, clearShare]);
-
-  const hasUnits = slots.some((s) => s.unit !== null);
 
   return (
     <div className="space-y-4">
@@ -97,17 +91,12 @@ export function BuilderPage() {
           {/* Builder Grid (center) */}
           <div className="order-1 space-y-4 lg:order-2 lg:col-span-5">
             <GodSelector gods={gods} selectedGod={selectedGod} onSelect={setGod} />
-            <BuilderGrid slots={slots} onRemove={removeUnit} />
+            <BuilderGrid slots={slots} onRemove={removeUnit} onCycleTier={cycleTier} />
           </div>
 
           {/* Right panel: Simulation */}
           <div className="order-3 space-y-4 lg:col-span-4">
-            <SimulationPanel
-              result={result}
-              isSimulating={isSimulating}
-              onSimulate={handleSimulate}
-              hasUnits={hasUnits}
-            />
+            <SimulationPanel />
           </div>
         </div>
       </DndContext>

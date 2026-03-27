@@ -27,13 +27,13 @@ export function GodSelector({ gods, selectedGod, onSelect }: GodSelectorProps) {
         }}
       >
         <SelectTrigger className="w-full">
-          <span>{selectedGod ? `${selectedGod.name} — ${selectedGod.type}` : 'No God'}</span>
+          <span>{selectedGod ? `${selectedGod.name} — ${selectedGod.synergyFaction}` : 'No God'}</span>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="none">No God</SelectItem>
           {gods.map((god) => (
             <SelectItem key={god.id} value={god.id}>
-              {god.name} — {god.type}
+              {god.name} — {god.synergyFaction}
             </SelectItem>
           ))}
         </SelectContent>
